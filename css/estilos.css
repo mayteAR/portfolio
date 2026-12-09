@@ -215,3 +215,12 @@ details.more[open] summary { margin-bottom: 12px; }
 .shot img { border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
 .practice-section .note { margin-top: 20px; }
 .practice-section h3 { font-size: 1.25rem; margin-top: 8px; }
+
+/* Párrafos largos justificados, con guiones automáticos para evitar huecos entre palabras.
+   En pantallas estrechas vuelven a la izquierda, donde el justificado deja demasiado espacio. */
+.intro, .about p, #reto .wrap > p, .practice-section .wrap > p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.about p.quote, .subtitle { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+@media (max-width: 700px) {
+  .intro, .about p, #reto .wrap > p, .practice-section .wrap > p { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+}
+.practice-section .wrap > p:not(.note):not(.small):not(.subtitle) { max-width: 760px; }
